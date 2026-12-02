@@ -9,6 +9,12 @@ inventory-order-automation
         test_orders.json    # Data-driven scenarios (products, valid & invalid orders)
     reports/
         # Generated tests reports (HTML & JUnit XML)
+    robot/
+        resources/
+            store_keywords.resource     # Reusable Robot Framework keywords & setup steps
+        tests/
+            store_orders.robot          # Keyword-driven and data-driven Robot Framework test cases
+        storeLibrary.py                 # Custom Robot Framework library wrapping domain logic
     src/
         __init__.py     # Marks src as Python package
         store.py        # Domain entities & business logic (Product, Order, Onlinestore)
@@ -18,5 +24,5 @@ inventory-order-automation
     .gitignore          # Ignore virtual environments, caches, build/ report artifacts
     Jenkinsfile         # Declarative CI/ CD pipeline
     pytest.ini          # Pytest configuration & custom markers
-    requirements.txt    # Project dependinces
+    requirements.txt    # Project dependincies
 '''
