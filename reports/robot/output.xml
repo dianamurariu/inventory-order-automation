@@ -1,0 +1,228 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<robot generator="Robot 7.5.1 (Python 3.9.6 on darwin)" generated="2026-12-02T19:06:22.186353" rpa="false" schemaversion="5">
+<suite id="s1" name="Tests" source="/Users/vlad/inventory-order-automation/robot/tests">
+<suite id="s1-s1" name="Store Orders" source="/Users/vlad/inventory-order-automation/robot/tests/store_orders.robot">
+<kw name="Prepare Clean Store" owner="store_keywords" type="SETUP">
+<kw name="Initialize Store With Default Products" owner="storeLibrary">
+<status status="PASS" start="2026-12-02T19:06:22.246331" elapsed="0.000223"/>
+</kw>
+<status status="PASS" start="2026-12-02T19:06:22.246055" elapsed="0.000549"/>
+</kw>
+<test id="s1-s1-t1" name="Create And Confirm Valid Single Item Order From JSON" line="8">
+<kw name="Prepare Clean Store" owner="store_keywords" type="SETUP">
+<kw name="Initialize Store With Default Products" owner="storeLibrary">
+<status status="PASS" start="2026-12-02T19:06:22.247049" elapsed="0.000160"/>
+</kw>
+<status status="PASS" start="2026-12-02T19:06:22.246908" elapsed="0.000333"/>
+</kw>
+<kw name="Get Order Case From Json" owner="storeLibrary">
+<msg time="2026-12-02T19:06:22.247476" level="INFO">${case} = {'test_id': 'TC-01-single-item', 'order_id': 'ORD-101', 'items': [['PROD-001', 2]], 'expected_total': 700.0, 'expected_remaining_stock': {'PROD-001': 13}}</msg>
+<var>${case}</var>
+<arg>valid_orders</arg>
+<arg>TC-01-single-item</arg>
+<status status="PASS" start="2026-12-02T19:06:22.247323" elapsed="0.000219"/>
+</kw>
+<kw name="Create And Confirm Order" owner="storeLibrary">
+<arg>${case}[order_id]</arg>
+<arg>${case}[items]</arg>
+<status status="PASS" start="2026-12-02T19:06:22.247618" elapsed="0.000130"/>
+</kw>
+<kw name="Last Order Status Should Be" owner="storeLibrary">
+<arg>confirmed</arg>
+<status status="PASS" start="2026-12-02T19:06:22.247820" elapsed="0.000060"/>
+</kw>
+<kw name="Last Order Total Should Be" owner="storeLibrary">
+<arg>${case}[expected_total]</arg>
+<status status="PASS" start="2026-12-02T19:06:22.247942" elapsed="0.000077"/>
+</kw>
+<kw name="Product Stock Should Be" owner="storeLibrary">
+<arg>PROD-001</arg>
+<arg>${case}[expected_remaining_stock][PROD-001]</arg>
+<status status="PASS" start="2026-12-02T19:06:22.248079" elapsed="0.000084"/>
+</kw>
+<tag>orders</tag>
+<tag>smoke</tag>
+<status status="PASS" start="2026-12-02T19:06:22.246647" elapsed="0.001598"/>
+</test>
+<test id="s1-s1-t2" name="Create And Confirm Valid Multi Item Order From JSON" line="17">
+<kw name="Prepare Clean Store" owner="store_keywords" type="SETUP">
+<kw name="Initialize Store With Default Products" owner="storeLibrary">
+<status status="PASS" start="2026-12-02T19:06:22.248736" elapsed="0.000155"/>
+</kw>
+<status status="PASS" start="2026-12-02T19:06:22.248604" elapsed="0.000316"/>
+</kw>
+<kw name="Get Order Case From Json" owner="storeLibrary">
+<msg time="2026-12-02T19:06:22.249125" level="INFO">${case} = {'test_id': 'TC-02-multiple-items', 'order_id': 'ORD-102', 'items': [['PROD-001', 1], ['PROD-003', 2]], 'expected_total': 1190.0, 'expected_remaining_stock': {'PROD-001': 14, 'PROD-003': 8}}</msg>
+<var>${case}</var>
+<arg>valid_orders</arg>
+<arg>TC-02-multiple-items</arg>
+<status status="PASS" start="2026-12-02T19:06:22.248990" elapsed="0.000153"/>
+</kw>
+<kw name="Create And Confirm Order" owner="storeLibrary">
+<arg>${case}[order_id]</arg>
+<arg>${case}[items]</arg>
+<status status="PASS" start="2026-12-02T19:06:22.249212" elapsed="0.000118"/>
+</kw>
+<kw name="Last Order Status Should Be" owner="storeLibrary">
+<arg>confirmed</arg>
+<status status="PASS" start="2026-12-02T19:06:22.249457" elapsed="0.000193"/>
+</kw>
+<kw name="Last Order Total Should Be" owner="storeLibrary">
+<arg>${case}[expected_total]</arg>
+<status status="PASS" start="2026-12-02T19:06:22.249793" elapsed="0.000111"/>
+</kw>
+<kw name="Product Stock Should Be" owner="storeLibrary">
+<arg>PROD-001</arg>
+<arg>${case}[expected_remaining_stock][PROD-001]</arg>
+<status status="PASS" start="2026-12-02T19:06:22.249974" elapsed="0.000087"/>
+</kw>
+<kw name="Product Stock Should Be" owner="storeLibrary">
+<arg>PROD-003</arg>
+<arg>${case}[expected_remaining_stock][PROD-003]</arg>
+<status status="PASS" start="2026-12-02T19:06:22.250127" elapsed="0.000083"/>
+</kw>
+<tag>orders</tag>
+<tag>regression</tag>
+<status status="PASS" start="2026-12-02T19:06:22.248380" elapsed="0.001908"/>
+</test>
+<test id="s1-s1-t3" name="Cancel Confirmed Order Restore Product Stock" line="27">
+<kw name="Prepare Clean Store" owner="store_keywords" type="SETUP">
+<kw name="Initialize Store With Default Products" owner="storeLibrary">
+<status status="PASS" start="2026-12-02T19:06:22.250814" elapsed="0.000183"/>
+</kw>
+<status status="PASS" start="2026-12-02T19:06:22.250635" elapsed="0.000397"/>
+</kw>
+<kw name="Evaluate" owner="BuiltIn">
+<msg time="2026-12-02T19:06:22.251364" level="INFO">${items} = [['PROD-003', 2]]</msg>
+<var>${items}</var>
+<arg>[["PROD-003", 2]]</arg>
+<doc>Evaluates the given expression in Python and returns the result.</doc>
+<status status="PASS" start="2026-12-02T19:06:22.251144" elapsed="0.000238"/>
+</kw>
+<kw name="Create And Confirm Order" owner="storeLibrary">
+<arg>ORD-RF-CANCEL-1</arg>
+<arg>${items}</arg>
+<status status="PASS" start="2026-12-02T19:06:22.251453" elapsed="0.000101"/>
+</kw>
+<kw name="Cancel Order" owner="storeLibrary">
+<arg>ORD-RF-CANCEL-1</arg>
+<status status="PASS" start="2026-12-02T19:06:22.251619" elapsed="0.000138"/>
+</kw>
+<kw name="Last Order Status Should Be" owner="storeLibrary">
+<arg>cancelled</arg>
+<status status="PASS" start="2026-12-02T19:06:22.251835" elapsed="0.000099"/>
+</kw>
+<kw name="Product Stock Should Be" owner="storeLibrary">
+<arg>PROD-003</arg>
+<arg>10</arg>
+<status status="PASS" start="2026-12-02T19:06:22.252012" elapsed="0.000079"/>
+</kw>
+<tag>orders</tag>
+<tag>regression</tag>
+<status status="PASS" start="2026-12-02T19:06:22.250414" elapsed="0.001765"/>
+</test>
+<test id="s1-s1-t4" name="Invalid Order Raises Expected Exception From JSON" line="36">
+<kw name="Prepare Clean Store" owner="store_keywords" type="SETUP">
+<kw name="Initialize Store With Default Products" owner="storeLibrary">
+<status status="PASS" start="2026-12-02T19:06:22.252749" elapsed="0.000156"/>
+</kw>
+<status status="PASS" start="2026-12-02T19:06:22.252549" elapsed="0.000407"/>
+</kw>
+<kw name="Verify Invalid Order From JSON">
+<kw name="Prepare Clean Store" owner="store_keywords">
+<kw name="Initialize Store With Default Products" owner="storeLibrary">
+<status status="PASS" start="2026-12-02T19:06:22.253423" elapsed="0.000106"/>
+</kw>
+<status status="PASS" start="2026-12-02T19:06:22.253301" elapsed="0.000256"/>
+</kw>
+<kw name="Get Order Case From Json" owner="storeLibrary">
+<msg time="2026-12-02T19:06:22.253745" level="INFO">${case} = {'test_id': 'ERR-01-insufficient-stock', 'order_id': 'ORD-201', 'items': [['PROD-002', 10]], 'expected_error': 'ValueError'}</msg>
+<var>${case}</var>
+<arg>invalid_orders</arg>
+<arg>${test_id}</arg>
+<status status="PASS" start="2026-12-02T19:06:22.253605" elapsed="0.000158"/>
+</kw>
+<kw name="Create And Confirm Order Expecting Error" owner="storeLibrary">
+<arg>${case}[order_id]</arg>
+<arg>${case}[items]</arg>
+<arg>${expected_exception}</arg>
+<status status="PASS" start="2026-12-02T19:06:22.253816" elapsed="0.000126"/>
+</kw>
+<arg>ERR-01-insufficient-stock</arg>
+<arg>ValueError</arg>
+<status status="PASS" start="2026-12-02T19:06:22.253127" elapsed="0.000849"/>
+</kw>
+<kw name="Verify Invalid Order From JSON">
+<kw name="Prepare Clean Store" owner="store_keywords">
+<kw name="Initialize Store With Default Products" owner="storeLibrary">
+<status status="PASS" start="2026-12-02T19:06:22.254355" elapsed="0.000099"/>
+</kw>
+<status status="PASS" start="2026-12-02T19:06:22.254232" elapsed="0.000249"/>
+</kw>
+<kw name="Get Order Case From Json" owner="storeLibrary">
+<msg time="2026-12-02T19:06:22.254665" level="INFO">${case} = {'test_id': 'ERR-02-unknown-product', 'order_id': 'ORD-202', 'items': [['PROD-999', 1]], 'expected_error': 'KeyError'}</msg>
+<var>${case}</var>
+<arg>invalid_orders</arg>
+<arg>${test_id}</arg>
+<status status="PASS" start="2026-12-02T19:06:22.254528" elapsed="0.000153"/>
+</kw>
+<kw name="Create And Confirm Order Expecting Error" owner="storeLibrary">
+<arg>${case}[order_id]</arg>
+<arg>${case}[items]</arg>
+<arg>${expected_exception}</arg>
+<status status="PASS" start="2026-12-02T19:06:22.254734" elapsed="0.000548"/>
+</kw>
+<arg>ERR-02-unknown-product</arg>
+<arg>KeyError</arg>
+<status status="PASS" start="2026-12-02T19:06:22.254064" elapsed="0.001385"/>
+</kw>
+<kw name="Verify Invalid Order From JSON">
+<kw name="Prepare Clean Store" owner="store_keywords">
+<kw name="Initialize Store With Default Products" owner="storeLibrary">
+<status status="PASS" start="2026-12-02T19:06:22.256378" elapsed="0.000195"/>
+</kw>
+<status status="PASS" start="2026-12-02T19:06:22.256046" elapsed="0.000564"/>
+</kw>
+<kw name="Get Order Case From Json" owner="storeLibrary">
+<msg time="2026-12-02T19:06:22.257093" level="INFO">${case} = {'test_id': 'ERR-03-empty-order', 'order_id': 'ORD-203', 'items': [], 'expected_error': 'ValueError'}</msg>
+<var>${case}</var>
+<arg>invalid_orders</arg>
+<arg>${test_id}</arg>
+<status status="PASS" start="2026-12-02T19:06:22.256675" elapsed="0.000443"/>
+</kw>
+<kw name="Create And Confirm Order Expecting Error" owner="storeLibrary">
+<arg>${case}[order_id]</arg>
+<arg>${case}[items]</arg>
+<arg>${expected_exception}</arg>
+<status status="PASS" start="2026-12-02T19:06:22.257179" elapsed="0.000241"/>
+</kw>
+<arg>ERR-03-empty-order</arg>
+<arg>ValueError</arg>
+<status status="PASS" start="2026-12-02T19:06:22.255624" elapsed="0.001836"/>
+</kw>
+<tag>negative</tag>
+<tag>orders</tag>
+<status status="PASS" start="2026-12-02T19:06:22.252313" elapsed="0.005298"/>
+</test>
+<status status="PASS" start="2026-12-02T19:06:22.241298" elapsed="0.016699"/>
+</suite>
+<status status="PASS" start="2026-12-02T19:06:22.187445" elapsed="0.070898"/>
+</suite>
+<statistics>
+<total>
+<stat pass="4" fail="0" skip="0">All Tests</stat>
+</total>
+<tag>
+<stat pass="1" fail="0" skip="0">negative</stat>
+<stat pass="4" fail="0" skip="0">orders</stat>
+<stat pass="2" fail="0" skip="0">regression</stat>
+<stat pass="1" fail="0" skip="0">smoke</stat>
+</tag>
+<suite>
+<stat name="Tests" id="s1" pass="4" fail="0" skip="0">Tests</stat>
+<stat name="Store Orders" id="s1-s1" pass="4" fail="0" skip="0">Tests.Store Orders</stat>
+</suite>
+</statistics>
+<errors>
+</errors>
+</robot>
