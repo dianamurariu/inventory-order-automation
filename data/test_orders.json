@@ -1,0 +1,71 @@
+{
+    "products": [
+        {
+            "sku": "PROD-001",
+            "name": "Wireless ANC headphones",
+            "price": 350.0,
+            "stock": 15,
+            "min_threshold": 5
+        },
+        {
+            "sku": "PROD-002",
+            "name": "Ergonomic Gaming Mouse",
+            "price": 180.0,
+            "stock": 4,
+            "min_threshold": 5
+        },
+        {
+            "sku": "PROD-003",
+            "name": "Mechanical Keyboard",
+            "price": 420.0,
+            "stock": 10,
+            "min_threshold": 3
+        }
+    ],
+    "valid_orders": [
+        {
+            "test_id": "TC-01-single-item",
+            "order_id": "ORD-101",
+            "items": [
+                ["PROD-001", 2]
+            ],
+            "expected_total": 700.0,
+            "expected_remaining_stock": {
+                "PROD-001": 13
+            }
+        },
+        {
+            "test_id": "TC-02-multiple-items",
+            "order_id": "ORD-102",
+            "items": [
+                ["PROD-001", 1],
+                ["PROD-003", 2]
+            ],
+            "expected_total": 1190.0,
+            "expected_remaining_stock": {
+                "PROD-001": 14,
+                "PROD-003":8
+            }
+        }
+    ],
+    "invalid_orders": [
+        {
+            "test_id": "ERR-01-insufficient-stock",
+            "order_id": "ORD-201",
+            "items": [["PROD-002", 10]],
+            "expected_error": "ValueError" 
+        },
+        {
+            "test_id": "ERR-02-unknown-product",
+            "order_id": "ORD-202",
+            "items": [["PROD-999", 1]],
+            "expected_error": "KeyError"
+        },
+        {
+            "test_id": "ERR-03-empty-order",
+            "order_id": "ORD-203",
+            "items": [],
+            "expected_error": "ValueError"
+        }
+    ]
+}
