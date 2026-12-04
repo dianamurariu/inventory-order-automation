@@ -35,7 +35,7 @@ class StoreLibrary:
                 name= item["name"],
                 price= float(item["price"]),
                 stock= int(item["stock"]),
-                min_threshold= int(item.get("min_minthreshold", 5)),
+                min_threshold= int(item.get("min_threshold", 5)),
             )
             self.store.add_product(product)
         self.last_order = None
